@@ -1,0 +1,103 @@
+:root {
+  --bg-color: #fff9f1;
+  --text-color: #292929;
+  --primary-btn: #9c2323;
+  --primary-btn-hover: #7a1b1b;
+
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Montserrat", sans-serif;
+}
+
+/* =========================================
+   2. BASIC RESET
+   ========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   3. MOBILE FIRST BASE STYLES (Standard)
+   ========================================= */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  font-size: 16px;
+  padding: 1rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  color: var(--text-color);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.2rem;
+}
+h2 {
+  font-size: 1.8rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Knapper */
+button,
+.btn {
+  background-color: var(--primary-btn);
+  color: #fff9f1;
+  font-family: var(--font-body);
+  font-weight: 500;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+button:hover,
+.btn:hover {
+  background-color: var(--primary-btn-hover);
+}
+
+/* =========================================
+   4. MEDIA QUERIES (TABLET & DESKTOP)
+   ========================================= */
+
+@media (min-width: 768px) {
+  body {
+    padding: 2rem;
+  }
+
+  h1 {
+    font-size: 3rem;
+  }
+  h2 {
+    font-size: 2.2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 0;
+  }
+
+  h1 {
+    font-size: 4rem;
+  }
+}
