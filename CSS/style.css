@@ -1,16 +1,15 @@
+/* =========================================
+   1. VARIABLER & BASE SETUP
+   ========================================= */
 :root {
   --bg-color: #fff9f1;
   --text-color: #292929;
   --primary-btn: #9c2323;
   --primary-btn-hover: #7a1b1b;
-
   --font-heading: "Playfair Display", serif;
   --font-body: "Montserrat", sans-serif;
 }
 
-/* =========================================
-   2. BASIC RESET
-   ========================================= */
 * {
   margin: 0;
   padding: 0;
@@ -18,7 +17,7 @@
 }
 
 /* =========================================
-   3. MOBILE FIRST BASE STYLES (Standard)
+   2. GENERELT LAYOUT (Sticky Footer)
    ========================================= */
 body {
   background-color: var(--bg-color);
@@ -26,9 +25,22 @@ body {
   font-family: var(--font-body);
   line-height: 1.6;
   font-size: 16px;
-  padding: 1rem;
+
+  /* Sticky Footer: Sørger for siden altid er min. 1 skærmhøjde */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
+main {
+  /* Strækker midter-sektionen ud og skubber footeren ned */
+  flex: 1;
+  padding: 0 1rem;
+}
+
+/* =========================================
+   3. TYPOGRAFI & BILLEDER & KNAPPER
+   ========================================= */
 h1,
 h2,
 h3 {
@@ -51,7 +63,6 @@ img {
   display: block;
 }
 
-/* Knapper */
 button,
 .btn {
   background-color: var(--primary-btn);
@@ -74,30 +85,290 @@ button:hover,
 }
 
 /* =========================================
-   4. MEDIA QUERIES (TABLET & DESKTOP)
+   4. PRODUKTER (Listen / Grid)
    ========================================= */
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* 1 kolonne på mobil */
+  gap: 3rem 2rem;
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
 
+.product-card {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 3/4; /* Tvinger magasinstilen (høje billeder) */
+  object-fit: cover;
+  margin-bottom: 1.5rem;
+  transition: opacity 0.3s ease;
+}
+
+.product-card:hover img {
+  opacity: 0.8;
+}
+
+.product-info h3 {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.product-info p {
+  font-size: 0.9rem;
+  color: var(--text-color);
+  opacity: 0.7;
+  margin-bottom: 1rem;
+}
+
+.btn-link {
+  text-decoration: none;
+  color: var(--primary-btn);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  border-bottom: 1px solid var(--primary-btn);
+  padding-bottom: 2px;
+  transition: opacity 0.3s ease;
+  align-self: center; /* Sørger for at knappen ikke strækker sig på tværs */
+}
+
+.btn-link:hover {
+  opacity: 0.5;
+}
+
+/* =========================================
+   5. ENKELT PRODUKT (Siden med én vare)
+   ========================================= */
+.single-product-container {
+  display: flex;
+  flex-direction: column; /* Mobil: Billede øverst, tekst under */
+  gap: 3rem;
+  padding: 2rem 1rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.product-image img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.product-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.product-details h1 {
+  text-align: left;
+  margin-top: 0;
+  font-size: 2rem;
+}
+
+.product-details .price {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+}
+
+.product-details .description {
+  margin-bottom: 3rem;
+  opacity: 0.8;
+}
+
+/* =========================================
+   6. HEADER & NAVIGATION
+   ========================================= */
+header {
+  padding: 1rem 1rem 1rem 1rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.logo {
+  width: auto;
+  max-height: 120px;
+}
+
+.header-menus {
+  display: flex;
+  gap: 3rem;
+}
+
+.custom-dropdown {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-color);
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--text-color);
+  border-radius: 0;
+  padding: 0.5rem 1.5rem 0.5rem 0;
+  cursor: pointer;
+  outline: none;
+  height: max-content;
+  align-self: center;
+
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23292929%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 1rem;
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.custom-dropdown:hover,
+.custom-dropdown:focus {
+  border-bottom-color: var(--primary-btn);
+  color: var(--primary-btn);
+}
+
+/* =========================================
+   7. FOOTER
+   ========================================= */
+.site-footer {
+  margin-top: 5rem;
+  padding: 3rem 1rem;
+  border-top: 1px solid #ccc;
+  background-color: var(--bg-color);
+  text-align: center;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.footer-newsletter h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.newsletter-form input {
+  padding: 0.8rem;
+  width: 100%;
+  max-width: 300px;
+  border: 1px solid var(--text-color);
+  font-family: var(--font-body);
+  background-color: transparent;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.link-column ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.link-column li {
+  margin-bottom: 0.5rem;
+}
+.link-column a {
+  text-decoration: none;
+  color: var(--text-color);
+}
+.link-column a:hover {
+  color: var(--primary-btn);
+}
+
+.footer-bottom {
+  margin-top: 3rem;
+  font-size: 0.8rem;
+}
+
+/* =========================================
+   8. MEDIA QUERIES (Tablet & Desktop)
+   ========================================= */
 @media (min-width: 768px) {
-  body {
-    padding: 2rem;
-  }
-
   h1 {
     font-size: 3rem;
   }
   h2 {
     font-size: 2.2rem;
   }
+
+  /* Gør at produkterne ligger i 2 kolonner på Tablet */
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-container {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .newsletter-form {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .footer-links {
+    flex-direction: row;
+    gap: 4rem;
+  }
 }
 
 @media (min-width: 1024px) {
-  body {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem 0;
-  }
-
   h1 {
     font-size: 4rem;
+  }
+
+  header {
+    padding: 1rem 2rem 1rem 2rem;
+  }
+
+  /* Gør at produkterne ligger i 3 kolonner på Desktop */
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Gør at billedet og teksten ligger side om side på produktsiden */
+  .single-product-container {
+    flex-direction: row;
+    gap: 5rem;
+  }
+
+  .product-image,
+  .product-details {
+    flex: 1; /* Deler pladsen 50/50 */
   }
 }
