@@ -104,7 +104,7 @@ button:hover,
 
 .product-card img {
   width: 100%;
-  aspect-ratio: 3/4; /* Tvinger magasinstilen (høje billeder) */
+  aspect-ratio: 3/4;
   object-fit: cover;
   margin-bottom: 1.5rem;
   transition: opacity 0.3s ease;
@@ -141,6 +141,13 @@ button:hover,
   padding-bottom: 2px;
   transition: opacity 0.3s ease;
   align-self: center; /* Sørger for at knappen ikke strækker sig på tværs */
+}
+
+.page-title {
+  text-align: center;
+  margin-top: 2rem;
+  text-transform: uppercase; /* Giver det et lækkert, stilrent magasin-look */
+  letter-spacing: 2px;
 }
 
 .btn-link:hover {
@@ -257,7 +264,7 @@ header {
 }
 
 .footer-container {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -357,8 +364,14 @@ header {
   }
 
   /* Gør at produkterne ligger i 3 kolonner på Desktop */
-  .product-grid {
-    grid-template-columns: repeat(3, 1fr);
+  @media (min-width: 1024px) {
+    .product-grid {
+      /* HER ER MAGIEN: Vi ændrer 3 til 4 */
+      grid-template-columns: repeat(4, 1fr);
+
+      gap: 4rem 2rem; /* Justerer afstanden lidt, så de 4 kasser kan være der pænt */
+      max-width: 1400px; /* Gør containeren lidt bredere, så billederne ikke bliver for smalle */
+    }
   }
 
   /* Gør at billedet og teksten ligger side om side på produktsiden */
