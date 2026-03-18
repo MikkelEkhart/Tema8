@@ -25,15 +25,12 @@ body {
   font-family: var(--font-body);
   line-height: 1.6;
   font-size: 16px;
-
-  /* Sticky Footer: Sørger for siden altid er min. 1 skærmhøjde */
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
 
 main {
-  /* Strækker midter-sektionen ud og skubber footeren ned */
   flex: 1;
   padding: 0 1rem;
 }
@@ -84,82 +81,152 @@ button:hover,
   background-color: var(--primary-btn-hover);
 }
 
+.page-title {
+  text-align: center;
+  margin-top: 4rem;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 400;
+}
+
 /* =========================================
-   4. PRODUKTER (Listen / Grid)
+   4. FORSIDE: HAUS BOGSTAV-GRID
+   ========================================= */
+.haus-letters-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 2rem 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.letter-card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+}
+
+.letter-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.letter-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-heading);
+  font-size: 8rem;
+  color: var(--bg-color);
+  opacity: 0.9;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+
+.letter-card:hover img {
+  transform: scale(1.05);
+}
+
+/* =========================================
+   5. PRODUKTER (Listen / Grid)
    ========================================= */
 .product-grid {
   display: grid;
-  grid-template-columns: 1fr; /* 1 kolonne på mobil */
-  gap: 3rem 2rem;
-  padding: 2rem 1rem;
+  grid-template-columns: 1fr;
+  gap: 4rem 2rem;
+  padding: 0 2rem 4rem 2rem;
   max-width: 1200px;
   margin: 0 auto;
 }
 
 .product-card {
-  display: flex;
-  flex-direction: column;
-  text-align: center;
+  text-align: left;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card a {
+  overflow: hidden;
+  display: block;
 }
 
 .product-card img {
   width: 100%;
   aspect-ratio: 3/4;
   object-fit: cover;
-  margin-bottom: 1.5rem;
-  transition: opacity 0.3s ease;
+  object-position: top;
+  margin-bottom: 1.2rem;
+  transition:
+    transform 0.6s ease,
+    opacity 0.4s ease;
 }
 
 .product-card:hover img {
-  opacity: 0.8;
+  transform: scale(1.03);
+  opacity: 0.95;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
 }
 
 .product-info h3 {
   font-family: var(--font-body);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
-  margin-bottom: 0.5rem;
+  margin: 0;
+  line-height: 1.4;
 }
 
 .product-info p {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: var(--text-color);
-  opacity: 0.7;
-  margin-bottom: 1rem;
+  opacity: 0.8;
+  margin: 0;
+  margin-bottom: 0.5rem;
 }
 
 .btn-link {
   text-decoration: none;
-  color: var(--primary-btn);
+  color: var(--text-color);
   font-weight: 500;
   text-transform: uppercase;
   font-size: 0.75rem;
   letter-spacing: 1.5px;
-  border-bottom: 1px solid var(--primary-btn);
-  padding-bottom: 2px;
-  transition: opacity 0.3s ease;
-  align-self: center; /* Sørger for at knappen ikke strækker sig på tværs */
-}
-
-.page-title {
-  text-align: center;
-  margin-top: 2rem;
-  text-transform: uppercase; /* Giver det et lækkert, stilrent magasin-look */
-  letter-spacing: 2px;
+  border-bottom: 1px solid var(--text-color);
+  padding-bottom: 3px;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+  align-self: flex-start;
+  margin-top: 0.5rem;
 }
 
 .btn-link:hover {
-  opacity: 0.5;
+  color: var(--primary-btn);
+  border-bottom-color: var(--primary-btn);
 }
 
 /* =========================================
-   5. ENKELT PRODUKT (Siden med én vare)
+   6. ENKELT PRODUKT (Siden med én vare)
    ========================================= */
 .single-product-container {
   display: flex;
-  flex-direction: column; /* Mobil: Billede øverst, tekst under */
+  flex-direction: column;
   gap: 3rem;
   padding: 2rem 1rem;
   max-width: 1000px;
@@ -179,7 +246,6 @@ button:hover,
 
 .product-details h1 {
   text-align: left;
-  margin-top: 0;
   font-size: 2rem;
 }
 
@@ -195,21 +261,17 @@ button:hover,
 }
 
 /* =========================================
-   6. HEADER & NAVIGATION
+   7. HEADER & NAVIGATION
    ========================================= */
 header {
-  padding: 1rem 1rem 1rem 1rem;
+  padding: 1rem 2rem;
   display: flex;
-  flex-direction: row;
   align-items: center;
-  justify-content: flex-start;
-  gap: 1rem;
-  margin: 0 auto;
+  gap: 3rem;
   width: 100%;
 }
 
 .logo {
-  width: auto;
   max-height: 120px;
 }
 
@@ -236,7 +298,6 @@ header {
   outline: none;
   height: max-content;
   align-self: center;
-
   background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23292929%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E");
   background-repeat: no-repeat;
   background-position: right center;
@@ -253,7 +314,7 @@ header {
 }
 
 /* =========================================
-   7. FOOTER
+   8. FOOTER
    ========================================= */
 .site-footer {
   margin-top: 5rem;
@@ -322,7 +383,7 @@ header {
 }
 
 /* =========================================
-   8. MEDIA QUERIES (Tablet & Desktop)
+   9. MEDIA QUERIES (Tablet & Desktop)
    ========================================= */
 @media (min-width: 768px) {
   h1 {
@@ -332,8 +393,8 @@ header {
     font-size: 2.2rem;
   }
 
-  /* Gør at produkterne ligger i 2 kolonner på Tablet */
-  .product-grid {
+  .product-grid,
+  .haus-letters-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -360,21 +421,25 @@ header {
   }
 
   header {
-    padding: 1rem 2rem 1rem 2rem;
+    padding: 1rem 2rem;
   }
 
-  /* Gør at produkterne ligger i 3 kolonner på Desktop */
-  @media (min-width: 1024px) {
-    .product-grid {
-      /* HER ER MAGIEN: Vi ændrer 3 til 4 */
-      grid-template-columns: repeat(4, 1fr);
-
-      gap: 4rem 2rem; /* Justerer afstanden lidt, så de 4 kasser kan være der pænt */
-      max-width: 1400px; /* Gør containeren lidt bredere, så billederne ikke bliver for smalle */
-    }
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4rem 2rem;
+    max-width: 1400px;
   }
 
-  /* Gør at billedet og teksten ligger side om side på produktsiden */
+  .haus-letters-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    padding: 3rem 2rem;
+  }
+
+  .letter-overlay {
+    font-size: 10rem;
+  }
+
   .single-product-container {
     flex-direction: row;
     gap: 5rem;
@@ -382,6 +447,6 @@ header {
 
   .product-image,
   .product-details {
-    flex: 1; /* Deler pladsen 50/50 */
+    flex: 1;
   }
 }
